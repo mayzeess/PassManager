@@ -313,11 +313,18 @@ QUuid Vault::saveEntry(const QUuid &id, const QString &title, const std::vector<
 }
 
 void Vault::removeEntry(const QUuid &id) {
+    removeEntries({id});
+}
+
+void Vault::removeEntries(const QSet<QUuid> &ids) {
+    if (ids.isEmpty()) return;
     auto next = entries_;
-    const auto it = std::find_if(next.begin(), next.end(), [&](const Entry &entry) { return entry.id == id; });
-    if (it == next.end())
-        throw Error(QStringLiteral("Запись уже удалена."));
-    next.erase(it);
+    const auto end = std::remove_if(next.begin(), next.end(), [&ids](const Entry &entry) {
+        return ids.contains(entry.id);
+    });
+    if (std::distance(end, next.end()) != ids.size())
+        throw Error(QStringLiteral("Одна из выбранных записей больше не существует."));
+    next.erase(end, next.end());
     commit(std::move(next));
 }
 

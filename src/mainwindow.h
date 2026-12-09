@@ -1,11 +1,13 @@
 #pragma once
 
 #include "vault.h"
+#include "entrygroups.h"
 #include <QMainWindow>
 
 class QLabel;
 class QLineEdit;
 class QListWidget;
+class QListWidgetItem;
 class QMenu;
 class QPushButton;
 class QScrollArea;
@@ -21,11 +23,23 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
 
 private:
+    enum class Section { Home, Favorites, Groups };
+    void navigate(Section section);
+    void setSection(Section section);
+    void setBulkSelection(bool enabled);
+    void removeSelected();
     QWidget *buildLogin(QToolButton *loginHelp);
     QWidget *buildBrowser(QToolButton *vaultHelp);
     QWidget *buildSettingsPage(QWidget *browser);
     QWidget *buildHelpPage(QToolButton *loginHelp, QToolButton *vaultHelp);
     QWidget *buildListPage();
+    QWidget *buildGroupsPage();
+    void showGroups(QUuid preferred = {});
+    void showCollection(const QUuid &group = {}, bool favorites = false);
+    void nameGroup(const QUuid &id);
+    void deleteGroup(const QUuid &id);
+    void chooseMembers();
+    void closeMemberPicker();
     QWidget *buildEntryPage();
     void setMode(bool create);
     void browse();
@@ -33,6 +47,7 @@ private:
     void closeVault();
     void reloadList(const QUuid &preferred = {});
     void filterList();
+    void toggleFavorite(QListWidgetItem *item);
     QUuid selectedId() const;
     void showList();
     void openEntry(const QUuid &id);
@@ -57,6 +72,24 @@ private:
     QPushButton *submit_;
     QLabel *authError_;
     QToolButton *settingsButton_;
+    Section section_ = Section::Home;
+    QToolButton *homeButton_;
+    QToolButton *favoritesButton_;
+    QToolButton *groupsButton_;
+    QWidget *groupsPage_;
+    QListWidget *groupList_;
+    QLabel *emptyGroups_;
+    QLabel *collectionHeading_;
+    QPushButton *addEntry_;
+    QWidget *homeActions_;
+    bool bulkSelecting_ = false;
+    QPushButton *selectEntries_;
+    QPushButton *deleteSelected_;
+    QListWidget *bulkList_;
+    QWidget *groupActions_;
+    QWidget *memberPicker_ = nullptr;
+    QMap<QUuid, EntryGroup> groups_;
+    QUuid activeGroup_;
     QStackedWidget *browserPages_;
     QWidget *listPage_;
     QWidget *entryPage_;

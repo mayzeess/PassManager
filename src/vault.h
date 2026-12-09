@@ -2,6 +2,7 @@
 
 #include <QByteArray>
 #include <QList>
+#include <QSet>
 #include <QString>
 #include <QUuid>
 #include <memory>
@@ -58,11 +59,14 @@ public:
     static std::unique_ptr<Vault> open(const QString &path, const Secret &password);
 
     const QString &path() const { return path_; }
+    // The public header is stable across saves, moves and backup copies.
+    QString preferencesId() const { return QString::fromLatin1(header_.toHex()); }
     const QList<Entry> &entries() const { return entries_; }
     const Entry &entry(const QUuid &id) const;
     Secret readField(const QUuid &entryId, const QUuid &fieldId) const;
     QUuid saveEntry(const QUuid &id, const QString &title, const std::vector<FieldEdit> &fields);
     void removeEntry(const QUuid &id);
+    void removeEntries(const QSet<QUuid> &ids);
     void backup(const QString &destination, bool allowReplace) const;
 
     Vault(const Vault &) = delete;
