@@ -4,4 +4,11 @@ CMakeUserPresets.json
 *.user
 *.vault
 *.vault.lock
-
+*.o
+/.qmake.stash
+/Makefile
+/qrc_vault.cpp
+/.qtc_clangd/
+/.qtcreator/
+/release/
+/debug/
