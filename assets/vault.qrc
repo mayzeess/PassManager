@@ -1,0 +1,20 @@
+<RCC>
+  <qresource prefix="/">
+    <file>help_ru.md</file>
+    <file>vault.png</file>
+    <file>theme/mark.png</file>
+    <file>theme/mark@2x.png</file>
+    <file>theme/search.png</file>
+    <file>theme/search@2x.png</file>
+    <file>theme/chevron.png</file>
+    <file>theme/chevron@2x.png</file>
+    <file>theme/copy.png</file>
+    <file>theme/copy@2x.png</file>
+    <file>theme/settings.png</file>
+    <file>theme/settings@2x.png</file>
+    <file>theme/switch-off.png</file>
+    <file>theme/switch-off@2x.png</file>
+    <file>theme/switch-on.png</file>
+    <file>theme/switch-on@2x.png</file>
+  </qresource>
+</RCC>

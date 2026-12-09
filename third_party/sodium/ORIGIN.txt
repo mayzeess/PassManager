@@ -1,0 +1,5 @@
+libsodium 1.0.22, official Windows x64 development files. ISC license in LICENSE.txt.
+https://download.libsodium.org/libsodium/releases/libsodium-1.0.22-mingw.tar.gz
+https://download.libsodium.org/libsodium/releases/libsodium-1.0.22-msvc.zip
+MinGW uses the win64 import library and DLL. MSVC uses x64/Release/v143/dynamic.
+Both upstream minisign signatures were verified before extraction.

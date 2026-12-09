@@ -1,0 +1,7 @@
+/build*/
+/out/
+CMakeUserPresets.json
+*.user
+*.vault
+*.vault.lock
+
